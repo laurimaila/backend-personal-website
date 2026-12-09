@@ -109,7 +109,7 @@ public class MessageService(
 
         await reactionRepository.UpsertReactionAsync(messageId, userId, emoji);
 
-        return new ReactionEventDto(messageId, emoji, IsRemoved: false, new MessageUserDto(user.Id, user.Username, user.NameColor));
+        return new ReactionEventDto(messageId, emoji, IsRemoved: false, new MessageUserDto(user.Id, user.Username, user.NameColor, user.IsAdmin));
     }
 
     public async Task<ReactionEventDto?> RemoveReactionAsync(int messageId, int userId)
@@ -120,7 +120,7 @@ public class MessageService(
         var user = await userRepository.GetUserByIdAsync(userId)
             ?? throw new ApiException("USER_NOT_FOUND", "User not found", System.Net.HttpStatusCode.NotFound);
 
-        return new ReactionEventDto(messageId, emoji, IsRemoved: true, new MessageUserDto(user.Id, user.Username, user.NameColor));
+        return new ReactionEventDto(messageId, emoji, IsRemoved: true, new MessageUserDto(user.Id, user.Username, user.NameColor, user.IsAdmin));
     }
 
     public async Task<bool> DeleteAllMessagesAsync()

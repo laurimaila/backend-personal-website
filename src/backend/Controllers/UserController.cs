@@ -26,7 +26,7 @@ public class UserController(
 
         var user = await authService.RegisterAsync(registerDto.Username, registerDto.Password);
 
-        return Ok(new { user.Id, user.Username, user.CreatedAt });
+        return Ok(new { user.Id, user.Username, user.CreatedAt, user.IsAdmin });
     }
 
     [HttpPost("login")]
@@ -54,7 +54,8 @@ public class UserController(
             user.Username,
             user.CreatedAt,
             user.LastLogin,
-            user.NameColor
+            user.NameColor,
+            user.IsAdmin
         });
     }
 
@@ -90,7 +91,8 @@ public class UserController(
             user.Username,
             user.CreatedAt,
             user.LastLogin,
-            user.NameColor
+            user.NameColor,
+            user.IsAdmin
         });
     }
 

@@ -25,7 +25,7 @@ public class MessagesControllerTests
     public async Task GetMessages_ReturnsOkResult_WithListOfMessages()
     {
         // Arrange
-        var user = new MessageUserDto(1, "TestUser", "#ffffff");
+        var user = new MessageUserDto(1, "TestUser", "#ffffff", false);
         var expectedMessages = new List<MessageResponseDto>
         {
             new(1, "Hello", DateTime.UtcNow, null, user, []),
