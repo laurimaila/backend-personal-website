@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: docker
+    directory: /src/backend
+    schedule:
+      interval: weekly
+    groups:
+      dotnet-images:
+        patterns:
+          - "mcr.microsoft.com/dotnet/*"
+
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
