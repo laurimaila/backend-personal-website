@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0.405 AS build
 ARG TARGETARCH
 
 WORKDIR /src
@@ -12,7 +12,7 @@ RUN dotnet restore ./src/backend/backend.csproj -a $TARGETARCH
 COPY . .
 RUN dotnet publish src/backend/backend.csproj -c Release -o /app/publish --no-restore -a $TARGETARCH
 
-FROM --platform=$TARGETPLATFORM mcr.microsoft.com/dotnet/aspnet:10.0-alpine AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16-alpine3.24 AS runtime
 WORKDIR /app
 
 # Create a non-root user
