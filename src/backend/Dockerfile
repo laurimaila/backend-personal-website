@@ -12,7 +12,7 @@ RUN dotnet restore ./src/backend/backend.csproj -a $TARGETARCH
 COPY . .
 RUN dotnet publish src/backend/backend.csproj -c Release -o /app/publish --no-restore -a $TARGETARCH
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.16-alpine AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0-alpine AS runtime
 WORKDIR /app
 
 # Create a non-root user
