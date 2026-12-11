@@ -1,0 +1,52 @@
+version: 2
+updates:
+  - package-ecosystem: docker
+    directory: /src/backend
+    schedule:
+      interval: weekly
+    groups:
+      dotnet-images:
+        patterns:
+          - "dotnet/*"
+    ignore:
+      - dependency-name: "dotnet/*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      nuget:
+        patterns:
+          - "*"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: gomod
+    directory: /src/physics-service
+    schedule:
+      interval: weekly
+    groups:
+      go-modules:
+        patterns:
+          - "*"
+
+  - package-ecosystem: docker
+    directory: /src/physics-service
+    schedule:
+      interval: weekly
+    groups:
+      go-images:
+        patterns:
+          - "*"
